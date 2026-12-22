@@ -1,5 +1,3 @@
-import { createSessionClient } from "./supabaseServer.server";
-
 export type AdminLoginResult =
   | { session_token: string; expires_at: string; error: null }
   | { session_token: null; expires_at: null; error: string };
@@ -29,8 +27,9 @@ export async function createAdminSession(username: string, password: string): Pr
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 30);
 
-  const supabase = createSessionClient();
-  const { error: insertError } = await supabase.from("admin_session").insert({
+  // Only the server may open a session: the database refuses session rows from any other caller.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error: insertError } = await supabaseAdmin.from("admin_session").insert({
     session_token: sessionToken,
     expires_at: expiresAt.toISOString(),
   });
