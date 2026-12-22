@@ -14,6 +14,15 @@ import { Route as CaptureRouteImport } from './routes/capture'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ApiPublicCustomersRouteImport } from './routes/api/public/customers'
+import { Route as ApiPublicInvoiceScanRouteImport } from './routes/api/public/invoice-scan'
+import { Route as ApiPublicInvoicesRouteImport } from './routes/api/public/invoices'
+import { Route as ApiPublicPaymentsRouteImport } from './routes/api/public/payments'
+import { Route as ApiPublicSessionRouteImport } from './routes/api/public/session'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCustomersIdRouteImport } from './routes/api/public/customers.$id'
+import { Route as ApiPublicInvoicesIdSentRouteImport } from './routes/api/public/invoices.$id.sent'
+import { Route as ApiPublicPaymentsIdSentRouteImport } from './routes/api/public/payments.$id.sent'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +49,51 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCustomersRoute = ApiPublicCustomersRouteImport.update({
+  id: '/api/public/customers',
+  path: '/api/public/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInvoiceScanRoute = ApiPublicInvoiceScanRouteImport.update({
+  id: '/api/public/invoice-scan',
+  path: '/api/public/invoice-scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInvoicesRoute = ApiPublicInvoicesRouteImport.update({
+  id: '/api/public/invoices',
+  path: '/api/public/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymentsRoute = ApiPublicPaymentsRouteImport.update({
+  id: '/api/public/payments',
+  path: '/api/public/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSessionRoute = ApiPublicSessionRouteImport.update({
+  id: '/api/public/session',
+  path: '/api/public/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCustomersIdRoute = ApiPublicCustomersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCustomersRoute,
+} as any)
+const ApiPublicInvoicesIdSentRoute = ApiPublicInvoicesIdSentRouteImport.update({
+  id: '/$id/sent',
+  path: '/$id/sent',
+  getParentRoute: () => ApiPublicInvoicesRoute,
+} as any)
+const ApiPublicPaymentsIdSentRoute = ApiPublicPaymentsIdSentRouteImport.update({
+  id: '/$id/sent',
+  path: '/$id/sent',
+  getParentRoute: () => ApiPublicPaymentsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +101,15 @@ export interface FileRoutesByFullPath {
   '/customers': typeof CustomersRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/invoice-scan': typeof ApiPublicInvoiceScanRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/session': typeof ApiPublicSessionRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/invoices/$id/sent': typeof ApiPublicInvoicesIdSentRoute
+  '/api/public/payments/$id/sent': typeof ApiPublicPaymentsIdSentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +117,15 @@ export interface FileRoutesByTo {
   '/customers': typeof CustomersRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/invoice-scan': typeof ApiPublicInvoiceScanRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/session': typeof ApiPublicSessionRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/invoices/$id/sent': typeof ApiPublicInvoicesIdSentRoute
+  '/api/public/payments/$id/sent': typeof ApiPublicPaymentsIdSentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +134,65 @@ export interface FileRoutesById {
   '/customers': typeof CustomersRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/invoice-scan': typeof ApiPublicInvoiceScanRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/session': typeof ApiPublicSessionRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/invoices/$id/sent': typeof ApiPublicInvoicesIdSentRoute
+  '/api/public/payments/$id/sent': typeof ApiPublicPaymentsIdSentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/capture' | '/customers' | '/history' | '/login'
+  fullPaths:
+    | '/'
+    | '/capture'
+    | '/customers'
+    | '/history'
+    | '/login'
+    | '/api/public/customers'
+    | '/api/public/invoice-scan'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/session'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/invoices/$id/sent'
+    | '/api/public/payments/$id/sent'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/capture' | '/customers' | '/history' | '/login'
-  id: '__root__' | '/' | '/capture' | '/customers' | '/history' | '/login'
+  to:
+    | '/'
+    | '/capture'
+    | '/customers'
+    | '/history'
+    | '/login'
+    | '/api/public/customers'
+    | '/api/public/invoice-scan'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/session'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/invoices/$id/sent'
+    | '/api/public/payments/$id/sent'
+  id:
+    | '__root__'
+    | '/'
+    | '/capture'
+    | '/customers'
+    | '/history'
+    | '/login'
+    | '/api/public/customers'
+    | '/api/public/invoice-scan'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/session'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/invoices/$id/sent'
+    | '/api/public/payments/$id/sent'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +201,12 @@ export interface RootRouteChildren {
   CustomersRoute: typeof CustomersRoute
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
+  ApiPublicCustomersRoute: typeof ApiPublicCustomersRouteWithChildren
+  ApiPublicInvoiceScanRoute: typeof ApiPublicInvoiceScanRoute
+  ApiPublicInvoicesRoute: typeof ApiPublicInvoicesRouteWithChildren
+  ApiPublicPaymentsRoute: typeof ApiPublicPaymentsRouteWithChildren
+  ApiPublicSessionRoute: typeof ApiPublicSessionRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,8 +246,104 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/customers': {
+      id: '/api/public/customers'
+      path: '/api/public/customers'
+      fullPath: '/api/public/customers'
+      preLoaderRoute: typeof ApiPublicCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/invoice-scan': {
+      id: '/api/public/invoice-scan'
+      path: '/api/public/invoice-scan'
+      fullPath: '/api/public/invoice-scan'
+      preLoaderRoute: typeof ApiPublicInvoiceScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/invoices': {
+      id: '/api/public/invoices'
+      path: '/api/public/invoices'
+      fullPath: '/api/public/invoices'
+      preLoaderRoute: typeof ApiPublicInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments': {
+      id: '/api/public/payments'
+      path: '/api/public/payments'
+      fullPath: '/api/public/payments'
+      preLoaderRoute: typeof ApiPublicPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/session': {
+      id: '/api/public/session'
+      path: '/api/public/session'
+      fullPath: '/api/public/session'
+      preLoaderRoute: typeof ApiPublicSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/customers/$id': {
+      id: '/api/public/customers/$id'
+      path: '/$id'
+      fullPath: '/api/public/customers/$id'
+      preLoaderRoute: typeof ApiPublicCustomersIdRouteImport
+      parentRoute: typeof ApiPublicCustomersRoute
+    }
+    '/api/public/invoices/$id/sent': {
+      id: '/api/public/invoices/$id/sent'
+      path: '/$id/sent'
+      fullPath: '/api/public/invoices/$id/sent'
+      preLoaderRoute: typeof ApiPublicInvoicesIdSentRouteImport
+      parentRoute: typeof ApiPublicInvoicesRoute
+    }
+    '/api/public/payments/$id/sent': {
+      id: '/api/public/payments/$id/sent'
+      path: '/$id/sent'
+      fullPath: '/api/public/payments/$id/sent'
+      preLoaderRoute: typeof ApiPublicPaymentsIdSentRouteImport
+      parentRoute: typeof ApiPublicPaymentsRoute
+    }
   }
 }
+
+interface ApiPublicCustomersRouteChildren {
+  ApiPublicCustomersIdRoute: typeof ApiPublicCustomersIdRoute
+}
+
+const ApiPublicCustomersRouteChildren: ApiPublicCustomersRouteChildren = {
+  ApiPublicCustomersIdRoute: ApiPublicCustomersIdRoute,
+}
+
+const ApiPublicCustomersRouteWithChildren =
+  ApiPublicCustomersRoute._addFileChildren(ApiPublicCustomersRouteChildren)
+
+interface ApiPublicInvoicesRouteChildren {
+  ApiPublicInvoicesIdSentRoute: typeof ApiPublicInvoicesIdSentRoute
+}
+
+const ApiPublicInvoicesRouteChildren: ApiPublicInvoicesRouteChildren = {
+  ApiPublicInvoicesIdSentRoute: ApiPublicInvoicesIdSentRoute,
+}
+
+const ApiPublicInvoicesRouteWithChildren =
+  ApiPublicInvoicesRoute._addFileChildren(ApiPublicInvoicesRouteChildren)
+
+interface ApiPublicPaymentsRouteChildren {
+  ApiPublicPaymentsIdSentRoute: typeof ApiPublicPaymentsIdSentRoute
+}
+
+const ApiPublicPaymentsRouteChildren: ApiPublicPaymentsRouteChildren = {
+  ApiPublicPaymentsIdSentRoute: ApiPublicPaymentsIdSentRoute,
+}
+
+const ApiPublicPaymentsRouteWithChildren =
+  ApiPublicPaymentsRoute._addFileChildren(ApiPublicPaymentsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -125,6 +351,12 @@ const rootRouteChildren: RootRouteChildren = {
   CustomersRoute: CustomersRoute,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
+  ApiPublicCustomersRoute: ApiPublicCustomersRouteWithChildren,
+  ApiPublicInvoiceScanRoute: ApiPublicInvoiceScanRoute,
+  ApiPublicInvoicesRoute: ApiPublicInvoicesRouteWithChildren,
+  ApiPublicPaymentsRoute: ApiPublicPaymentsRouteWithChildren,
+  ApiPublicSessionRoute: ApiPublicSessionRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

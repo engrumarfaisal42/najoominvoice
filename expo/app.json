@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Invoice Genie",
+    "name": "Najoom Invoice",
     "slug": "p0e6ab7db513a44409c73939edff2e3f2",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p0e6ab7db513a44409c73939edff2e3f2",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,24 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Najoom Invoice uses the camera to scan the QR code on an invoice and to photograph the invoice you post to a customer.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Najoom Invoice opens your photos so you can attach a picture of an invoice to a customer's account.",
+          "cameraPermission": "Najoom Invoice uses the camera to photograph the invoice you post to a customer.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.invoicegenie.mhxg6n"

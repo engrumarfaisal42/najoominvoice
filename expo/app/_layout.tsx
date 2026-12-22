@@ -19,6 +19,9 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { AuthProvider, useAuth } from "../lib/auth";
+import { palette } from "../lib/theme";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -54,6 +57,39 @@ export const unstable_settings = {
   },
 };
 
+// Signed out, the only screen is the sign-in; signed in, the ledger and everything opened from it.
+function AppStack() {
+  const { signedIn } = useAuth();
+  const scheme = useAppColorScheme();
+  const colors = palette[scheme];
+  if (signedIn === null) return null;
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        headerShadowVisible: false,
+        headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+        headerTintColor: colors.primary,
+        headerTitleStyle: { color: colors.foreground },
+        headerBackButtonDisplayMode: "minimal",
+        contentStyle: { backgroundColor: colors.background },
+        ...platformStackOptions,
+      }}
+    >
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="capture" options={{ headerShown: true, title: "New invoice" }} />
+        <Stack.Screen name="payment" options={{ headerShown: true, title: "Payment" }} />
+        <Stack.Screen name="customer/new" options={{ headerShown: true, title: "New customer" }} />
+        <Stack.Screen name="customer/[id]" options={{ headerShown: true, title: "" }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
+
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
@@ -85,14 +121,13 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <AuthProvider>
+                  <LovableApiGate>
+                    <ExpandHost>
+                      <AppStack />
+                    </ExpandHost>
+                  </LovableApiGate>
+                </AuthProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>
