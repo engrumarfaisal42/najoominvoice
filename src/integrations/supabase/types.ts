@@ -21,6 +21,7 @@ export type Database = {
           id: string
           session_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -45,6 +46,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credit_balance?: number
@@ -79,6 +81,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -127,6 +130,7 @@ export type Database = {
           sent_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -164,7 +168,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      has_valid_session: { Args: never; Returns: boolean }
+      has_valid_session: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
