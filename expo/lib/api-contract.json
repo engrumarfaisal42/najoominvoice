@@ -1059,7 +1059,7 @@
     "src/lib/api-schemas/ledger.ts": "sha256:ae52cde84a0c017b1c27373aec5ab51c9c413bc26f0d4f5ab57b63d5224f712c",
     "src/lib/extractInvoice.server.ts": "sha256:277b665d8e8482a5a2dbce5613740463dcd2c642455ff295c194788dbc9f65dc",
     "src/lib/ledger.ts": "sha256:f816b67a44fc938e2d7e2ad9a7e5710287d931c1bb00a7b627df3c5340b67529",
-    "src/lib/mobileDb.server.ts": "sha256:e5d3495a4a6693f19e826fda403539bd963e35e0b86db6902b80d2540216136f",
+    "src/lib/mobileDb.server.ts": "sha256:0054a5e98f20d2a93ab23ac914258ff14d7ca1921174f6c8e6479efd8e337f34",
     "src/lib/phoneFormat.ts": "sha256:55e410dc92c198097e374e2be4a9eee8a83c2286e6069953ecebb6c1cc6538c4",
     "src/lib/supabase-auth-api.server.ts": "sha256:cde8cc3104e1fbcb8661ee9448c4e3f015af335945dcaec751a2dc5c706b2bca",
     "src/lib/supabaseServer.server.ts": "sha256:b70d4002d2e0eef8df6b8f383634c8808fde659f9d48bb252ba0badfa34e15ff",
