@@ -5,7 +5,7 @@ import { Camera, Upload, X, RotateCcw } from 'lucide-react';
 
 interface CameraCaptureProps {
   onCapture: (imageBase64: string, file: File) => void;
-  isProcessing?: boolean;
+  isProcessing?: boolean | undefined;
 }
 
 export default function CameraCapture({ onCapture, isProcessing }: CameraCaptureProps) {
@@ -33,7 +33,7 @@ export default function CameraCapture({ onCapture, isProcessing }: CameraCapture
   const handleConfirm = () => {
     if (preview && capturedFile) {
       // Extract just the base64 data without the data URL prefix
-      const base64Data = preview.split(',')[1];
+      const base64Data = preview.split(',')[1] ?? '';
       onCapture(base64Data, capturedFile);
     }
   };

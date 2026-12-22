@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import QrScanner from '@/components/invoice/QrScanner';
 import { parseZatcaQr, zatcaDateToInput, zatcaTimeToInput } from '@/lib/zatcaQr';
 import { decodeFile } from '@/lib/qr-decode';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import AppLayout from '@/components/layout/AppLayout';
 import CameraCapture from '@/components/invoice/CameraCapture';
 import InvoiceForm from '@/components/invoice/InvoiceForm';
@@ -14,6 +14,7 @@ import { useCustomers } from '@/hooks/useCustomers';
 import { useInvoices } from '@/hooks/useInvoices';
 import { usePayments } from '@/hooks/usePayments';
 import { supabase } from '@/integrations/supabase/client';
+import { extractInvoice, type ExtractInvoiceResult } from '@/lib/extractInvoice.functions';
 import { Customer, ExtractedInvoiceData, Invoice } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Users, CheckCircle, QrCode, ImagePlus } from 'lucide-react';
@@ -106,10 +107,11 @@ export default function Capture() {
     setIsScanningNumber(true);
     try {
       const imageBase64 = await getOptimizedImageBase64(file);
-      const { data, error } = await supabase.functions.invoke('extract-invoice', { body: { imageBase64 } });
-      const ai = data?.data || {};
+      const sessionToken = localStorage.getItem('invoice_app_session') || '';
+      const data = await extractInvoice({ data: { imageBase64, sessionToken } });
+      const ai = data.data;
       const num = (ai?.invoice_number || '').toString().trim();
-      if (error || !num) {
+      if (!num) {
         toast({ title: 'Invoice number nahi mila', description: 'Please type it manually.', variant: 'destructive' });
         return;
       }
@@ -160,10 +162,9 @@ export default function Capture() {
       const sessionToken = localStorage.getItem('invoice_app_session') || '';
       const qrPromise = decodeFile(file).then((t) => (t ? parseZatcaQr(t) : null)).catch(() => null);
       const optimizedImageBase64 = await getOptimizedImageBase64(file);
-      const aiPromise = supabase.functions.invoke('extract-invoice', {
-        body: { imageBase64: optimizedImageBase64 },
-        headers: { 'x-session-token': sessionToken },
-      });
+      const aiPromise = extractInvoice({ data: { imageBase64: optimizedImageBase64, sessionToken } })
+        .then((result) => ({ data: result as ExtractInvoiceResult | null, error: null as Error | null }))
+        .catch((err: Error) => ({ data: null as ExtractInvoiceResult | null, error: err }));
       const [qr, { data, error }] = await Promise.all([qrPromise, aiPromise]);
 
       if (error && !qr) throw error;
@@ -202,7 +203,7 @@ export default function Capture() {
     setStep('review');
   };
 
-  const handleInvoiceSubmit = async (data: { invoice_number: string; invoice_date: string; amount: number; invoice_time?: string }) => {
+  const handleInvoiceSubmit = async (data: { invoice_number: string; invoice_date: string; amount: number; invoice_time?: string | undefined }) => {
     if (!selectedCustomer || !capturedImage) return;
     setInvoiceTime(data.invoice_time || '');
 

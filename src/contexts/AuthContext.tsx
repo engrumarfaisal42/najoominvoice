@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { adminLogin } from '@/lib/adminLogin.functions';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -79,11 +80,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
-      const { data, error } = await supabase.functions.invoke('admin-login', {
-        body: { username, password },
-      });
+      const data = await adminLogin({ data: { username, password } });
 
-      if (error || !data?.session_token) {
+      if (!data.session_token) {
         return false;
       }
 

@@ -1,9 +1,10 @@
+import { omitUndefined } from '@/lib/omitUndefined';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Invoice } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 
-export function useInvoices(customerId?: string) {
+export function useInvoices(customerId?: string | undefined) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -35,12 +36,12 @@ export function useInvoices(customerId?: string) {
       invoice_number: string;
       invoice_date: string;
       amount: number;
-      image_url?: string;
-      language?: 'english' | 'arabic';
+      image_url?: string | undefined;
+      language?: 'english' | 'arabic' | undefined;
     }) => {
       const { data, error } = await supabase
         .from('invoices')
-        .insert(invoice)
+        .insert(omitUndefined(invoice))
         .select()
         .single();
       
@@ -57,10 +58,10 @@ export function useInvoices(customerId?: string) {
   });
 
   const updateInvoice = useMutation({
-    mutationFn: async ({ id, ...updates }: Partial<Invoice> & { id: string }) => {
+    mutationFn: async ({ id, customer: _customer, ...updates }: Partial<Invoice> & { id: string }) => {
       const { data, error } = await supabase
         .from('invoices')
-        .update(updates)
+        .update(omitUndefined(updates))
         .eq('id', id)
         .select()
         .single();

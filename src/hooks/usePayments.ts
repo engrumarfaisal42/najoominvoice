@@ -1,3 +1,4 @@
+import { omitUndefined } from '@/lib/omitUndefined';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -14,7 +15,7 @@ export interface Payment {
   updated_at: string;
 }
 
-export function usePayments(customerId?: string) {
+export function usePayments(customerId?: string | undefined) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -42,12 +43,12 @@ export function usePayments(customerId?: string) {
       customer_id: string;
       amount: number;
       payment_date: string;
-      notes?: string;
-      language?: 'english' | 'arabic';
+      notes?: string | undefined;
+      language?: 'english' | 'arabic' | undefined;
     }) => {
       const { data, error } = await supabase
         .from('payments')
-        .insert(payment)
+        .insert(omitUndefined(payment))
         .select()
         .single();
       

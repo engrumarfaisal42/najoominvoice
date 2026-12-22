@@ -44,10 +44,10 @@ function isValidBackup(data: unknown): data is BackupData {
   if (!data || typeof data !== 'object') return false;
   const d = data as Record<string, unknown>;
   return (
-    typeof d.backup_date === 'string' &&
-    Array.isArray(d.customers) &&
-    Array.isArray(d.invoices) &&
-    Array.isArray(d.payments)
+    typeof d['backup_date'] === 'string' &&
+    Array.isArray(d['customers']) &&
+    Array.isArray(d['invoices']) &&
+    Array.isArray(d['payments'])
   );
 }
 

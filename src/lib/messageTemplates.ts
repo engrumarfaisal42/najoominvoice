@@ -5,7 +5,7 @@ import { Payment } from '@/hooks/usePayments';
 
 interface PaymentReceivedParams {
   customerName: string;
-  customerNameAr?: string;
+  customerNameAr?: string | undefined;
   paymentAmount: number;
   paymentDate: string;
   remainingBalance: number;
@@ -58,10 +58,10 @@ Najoom Market 🙏`;
 
 interface PaymentReminderParams {
   customerName: string;
-  customerNameAr?: string;
+  customerNameAr?: string | undefined;
   totalBalance: number;
   unpaidInvoicesCount: number;
-  oldestInvoiceDate?: string;
+  oldestInvoiceDate?: string | undefined;
   language: 'english' | 'arabic';
 }
 
@@ -109,7 +109,7 @@ Najoom Market`;
 
 interface StatementParams {
   customerName: string;
-  customerNameAr?: string;
+  customerNameAr?: string | undefined;
   invoices: Invoice[];
   payments: Payment[];
   totalInvoices: number;

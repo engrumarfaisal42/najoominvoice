@@ -1,7 +1,7 @@
 export interface Customer {
   id: string;
   name: string;
-  name_ar?: string;
+  name_ar?: string | undefined;
   phone: string;
   credit_balance: number;
   created_at: string;
@@ -20,12 +20,12 @@ export interface Invoice {
   language: 'english' | 'arabic';
   created_at: string;
   updated_at: string;
-  customer?: Customer;
+  customer?: Customer | undefined;
 }
 
 export interface ExtractedInvoiceData {
   invoice_number: string;
   invoice_date: string;
   amount: string;
-  invoice_time?: string;
+  invoice_time?: string | undefined;
 }

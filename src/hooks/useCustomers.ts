@@ -1,3 +1,4 @@
+import { omitUndefined } from '@/lib/omitUndefined';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Customer } from '@/types';
@@ -21,10 +22,10 @@ export function useCustomers() {
   });
 
   const createCustomer = useMutation({
-    mutationFn: async (customer: { name: string; name_ar?: string; phone: string }) => {
+    mutationFn: async (customer: { name: string; name_ar?: string | undefined; phone: string }) => {
       const { data, error } = await supabase
         .from('customers')
-        .insert(customer)
+        .insert(omitUndefined(customer))
         .select()
         .single();
       
@@ -44,7 +45,7 @@ export function useCustomers() {
     mutationFn: async ({ id, ...updates }: Partial<Customer> & { id: string }) => {
       const { data, error } = await supabase
         .from('customers')
-        .update(updates)
+        .update(omitUndefined(updates))
         .eq('id', id)
         .select()
         .single();

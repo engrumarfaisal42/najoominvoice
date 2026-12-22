@@ -8,10 +8,10 @@ import { Calendar, Hash, DollarSign, Check } from 'lucide-react';
 import { format } from 'date-fns';
 
 interface InvoiceFormProps {
-  extractedData?: ExtractedInvoiceData;
+  extractedData?: ExtractedInvoiceData | undefined;
   customer: Customer;
-  onSubmit: (data: { invoice_number: string; invoice_date: string; amount: number; invoice_time?: string }) => void;
-  isLoading?: boolean;
+  onSubmit: (data: { invoice_number: string; invoice_date: string; amount: number; invoice_time?: string | undefined }) => void;
+  isLoading?: boolean | undefined;
 }
 
 export default function InvoiceForm({ extractedData, customer, onSubmit, isLoading }: InvoiceFormProps) {

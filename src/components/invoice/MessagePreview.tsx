@@ -12,7 +12,7 @@ interface MessagePreviewProps {
   invoice: Invoice;
   totalBalance: number;
   imageUrl: string;
-  invoiceTime?: string;
+  invoiceTime?: string | undefined;
   onSent: (language: 'english' | 'arabic') => void;
 }
 

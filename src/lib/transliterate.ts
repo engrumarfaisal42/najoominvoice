@@ -183,7 +183,7 @@ export function transliterateToArabic(englishName: string): string {
       
       // Single character
       const char = word[i];
-      if (transliterationMap[char]) {
+      if (char !== undefined && transliterationMap[char]) {
         arabicWord += transliterationMap[char];
       }
       i++;

@@ -3,9 +3,9 @@ import { formatSaudiPhone } from './phoneFormat';
 
 interface MessageParams {
   customerName: string;
-  customerNameAr?: string;
+  customerNameAr?: string | undefined;
   invoiceDate: string;
-  invoiceTime?: string;
+  invoiceTime?: string | undefined;
   invoiceNumber: string;
   currentAmount: number;
   totalBalance: number;

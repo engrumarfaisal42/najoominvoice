@@ -1,0 +1,197 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-invoice: var(--invoice);
+  --color-invoice-foreground: var(--invoice-foreground);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.984 0.003 247.858);
+  --foreground: oklch(0.206 0.039 265.547);
+  --card: oklch(1.000 0.000 0.000);
+  --card-foreground: oklch(0.206 0.039 265.547);
+  --popover: oklch(1.000 0.000 0.000);
+  --popover-foreground: oklch(0.206 0.039 265.547);
+  --primary: oklch(0.623 0.169 149.178);
+  --primary-foreground: oklch(1.000 0.000 0.000);
+  --secondary: oklch(0.968 0.007 247.897);
+  --secondary-foreground: oklch(0.206 0.039 265.547);
+  --muted: oklch(0.968 0.007 247.897);
+  --muted-foreground: oklch(0.556 0.040 256.817);
+  --accent: oklch(0.623 0.169 149.178);
+  --accent-foreground: oklch(1.000 0.000 0.000);
+  --destructive: oklch(0.636 0.208 25.378);
+  --destructive-foreground: oklch(1.000 0.000 0.000);
+  --border: oklch(0.926 0.013 255.028);
+  --input: oklch(0.926 0.013 255.028);
+  --ring: oklch(0.623 0.169 149.178);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0.000 0.000);
+  --sidebar-foreground: oklch(0.370 0.012 285.801);
+  --sidebar-primary: oklch(0.210 0.006 285.884);
+  --sidebar-primary-foreground: oklch(0.985 0.000 0.000);
+  --sidebar-accent: oklch(0.968 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.210 0.006 285.884);
+  --sidebar-border: oklch(0.928 0.006 264.531);
+  --sidebar-ring: oklch(0.623 0.188 259.796);
+
+  /* Custom app colors */
+  --whatsapp: oklch(0.765 0.203 149.532);
+  --whatsapp-foreground: oklch(1.000 0.000 0.000);
+  --invoice: oklch(0.626 0.186 259.596);
+  --invoice-foreground: oklch(1.000 0.000 0.000);
+  --success: oklch(0.623 0.169 149.178);
+  --warning: oklch(0.770 0.165 70.606);
+  --danger: oklch(0.636 0.208 25.378);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.206 0.039 265.547);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.244 0.051 265.307);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.244 0.051 265.307);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.747 0.205 148.952);
+  --primary-foreground: oklch(1.000 0.000 0.000);
+  --secondary: oklch(0.289 0.065 265.113);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.289 0.065 265.113);
+  --muted-foreground: oklch(0.670 0.032 256.786);
+  --accent: oklch(0.747 0.205 148.952);
+  --accent-foreground: oklch(1.000 0.000 0.000);
+  --destructive: oklch(0.636 0.208 25.378);
+  --destructive-foreground: oklch(1.000 0.000 0.000);
+  --border: oklch(0.332 0.078 264.983);
+  --input: oklch(0.332 0.078 264.983);
+  --ring: oklch(0.747 0.205 148.952);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.210 0.006 285.884);
+  --sidebar-foreground: oklch(0.968 0.001 286.375);
+  --sidebar-primary: oklch(0.488 0.217 264.388);
+  --sidebar-primary-foreground: oklch(0.985 0.000 0.000);
+  --sidebar-accent: oklch(0.274 0.005 286.033);
+  --sidebar-accent-foreground: oklch(0.968 0.001 286.375);
+  --sidebar-border: oklch(0.274 0.005 286.033);
+  --sidebar-ring: oklch(0.623 0.188 259.796);
+
+  /* Custom app colors */
+  --whatsapp: oklch(0.765 0.203 149.532);
+  --whatsapp-foreground: oklch(1.000 0.000 0.000);
+  --invoice: oklch(0.626 0.186 259.596);
+  --invoice-foreground: oklch(1.000 0.000 0.000);
+  --success: oklch(0.747 0.205 148.952);
+  --warning: oklch(0.770 0.165 70.606);
+  --danger: oklch(0.636 0.208 25.378);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Mobile-first touch targets */
+@utility touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Safe area insets for mobile */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

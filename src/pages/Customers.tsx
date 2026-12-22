@@ -32,7 +32,7 @@ export default function Customers() {
     return totalInvoices - totalPaid;
   };
 
-  const handleSubmit = async (data: { name: string; name_ar?: string; phone: string }) => {
+  const handleSubmit = async (data: { name: string; name_ar?: string | undefined; phone: string }) => {
     if (editingCustomer) {
       await updateCustomer.mutateAsync({ id: editingCustomer.id, ...data });
     } else {

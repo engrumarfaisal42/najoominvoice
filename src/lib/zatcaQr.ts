@@ -1,9 +1,9 @@
 export interface ZatcaQrData {
-  seller?: string;
-  vatNumber?: string;
-  timestamp?: string;
-  total?: string;
-  vat?: string;
+  seller?: string | undefined;
+  vatNumber?: string | undefined;
+  timestamp?: string | undefined;
+  total?: string | undefined;
+  vat?: string | undefined;
 }
 
 function toBytes(raw: string): Uint8Array | null {
@@ -11,7 +11,7 @@ function toBytes(raw: string): Uint8Array | null {
   try { if (/%[0-9A-F]{2}/i.test(s)) s = decodeURIComponent(s); } catch { /* ignore */ }
   // Some QRs embed data in a URL (?d=... or last path part)
   const m = s.match(/[?&](?:d|data|qr)=([^&]+)/i);
-  if (m) s = m[1];
+  if (m?.[1]) s = m[1];
   s = s.replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
   try {
@@ -30,15 +30,15 @@ export function parseZatcaQr(raw: string): ZatcaQrData | null {
     const decoder = new TextDecoder('utf-8');
     let i = 0;
     while (i + 2 <= bytes.length) {
-      const tag = bytes[i];
-      let len = bytes[i + 1];
+      const tag = bytes[i] ?? 0;
+      let len = bytes[i + 1] ?? 0;
       let start = i + 2;
       // BER long-form length (Phase 2 signature/key fields can exceed 127 bytes)
       if (len & 0x80) {
         const n = len & 0x7f;
         if (n > 0 && n <= 3 && start + n <= bytes.length) {
           len = 0;
-          for (let k = 0; k < n; k++) len = (len << 8) | bytes[start + k];
+          for (let k = 0; k < n; k++) len = (len << 8) | (bytes[start + k] ?? 0);
           start += n;
         }
       }
@@ -64,7 +64,7 @@ export function parseZatcaQr(raw: string): ZatcaQrData | null {
   // Fallback: plain-text QR (some printers)
   if (!out.total) {
     const t = raw.match(/(?:total|الإجمالي|المبلغ)[^\d]*([\d,]+\.?\d*)/i);
-    if (t) out.total = t[1].replace(/,/g, '');
+    if (t?.[1]) out.total = t[1].replace(/,/g, '');
     const d = raw.match(/\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?/);
     if (d) out.timestamp = d[0];
   }
@@ -74,14 +74,14 @@ export function parseZatcaQr(raw: string): ZatcaQrData | null {
 }
 
 /** Convert ZATCA timestamp to yyyy-MM-dd */
-export function zatcaDateToInput(ts?: string): string {
+export function zatcaDateToInput(ts?: string | undefined): string {
   if (!ts) return '';
   const m = ts.match(/(\d{4})-(\d{2})-(\d{2})/);
   return m ? `${m[1]}-${m[2]}-${m[3]}` : '';
 }
 
 /** Convert ZATCA timestamp to HH:mm (local Saudi time if Z suffix) */
-export function zatcaTimeToInput(ts?: string): string {
+export function zatcaTimeToInput(ts?: string | undefined): string {
   if (!ts) return '';
   if (/Z$|[+-]\d{2}:?\d{2}$/.test(ts)) {
     const d = new Date(ts);

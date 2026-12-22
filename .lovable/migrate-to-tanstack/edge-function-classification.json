@@ -1,0 +1,16 @@
+{
+ "functions": [
+  {
+   "name": "admin-login",
+   "classification": "internal-only",
+   "signal": "called from src/contexts/AuthContext.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "extract-invoice",
+   "classification": "internal-only",
+   "signal": "called from 2 sites in src/pages/Capture.tsx",
+   "outcome": "migrated"
+  }
+ ]
+}

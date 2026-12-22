@@ -10,10 +10,10 @@ import { UserPlus, Save, Languages, ContactRound } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface CustomerFormProps {
-  customer?: Customer;
-  onSubmit: (data: { name: string; name_ar?: string; phone: string }) => void;
-  onCancel?: () => void;
-  isLoading?: boolean;
+  customer?: Customer | undefined;
+  onSubmit: (data: { name: string; name_ar?: string | undefined; phone: string }) => void;
+  onCancel?: (() => void) | undefined;
+  isLoading?: boolean | undefined;
 }
 
 export default function CustomerForm({ customer, onSubmit, onCancel, isLoading }: CustomerFormProps) {
